@@ -7,6 +7,7 @@ import (
 	"net"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 )
 
 type server struct {
@@ -28,6 +29,9 @@ func main() {
 
 	grpcServer := grpc.NewServer()
 	pb.RegisterHelloServiceServer(grpcServer, &server{})
+
+	// enable reflection
+	reflection.Register(grpcServer)
 
 	log.Println("gRPC server running on :50051")
 	if err := grpcServer.Serve(lis); err != nil {
